@@ -129,6 +129,13 @@ You can run the packaged standalone build on machines without Python installed (
   ```bash
   pyinstaller --noconfirm --clean CNET-WhatsApp-Pro-Bulk-Sender-releases.spec
   ```
+- **Option D — macOS Installer (`.dmg` Drag-to-Applications & `.pkg` Installer Wizard)**:
+  ```bash
+  ./build_mac_installer.sh --rebuild
+  ```
+  Generates in `dist/`:
+  - `CNET-WhatsApp-Pro-Bulk-Sender-v1.0-macOS.dmg` (includes drag-to-`Applications` shortcut + `Install to Applications.command`)
+  - `CNET-WhatsApp-Pro-Bulk-Sender-v1.0-Installer.pkg` (native macOS Installer wizard with option for All Users `/Applications` or Current User `~/Applications`)
 
 ---
 
