@@ -308,9 +308,10 @@ def load_numbers_from_lines(lines: List[str], area_code: str = "") -> List[str]:
 class ContactsStore:
     """Persistent SQLite storage for contact batches, guest names, WA availability, and selections."""
 
-    def __init__(self, db_path: str = os.path.join("temp", "contacts.db")):
-        self.db_path = db_path
-        os.makedirs(os.path.dirname(db_path) or ".", exist_ok=True)
+    def __init__(self, db_path: Optional[str] = None):
+        from src.app_paths import get_temp_path
+        self.db_path = db_path or get_temp_path("contacts.db")
+        os.makedirs(os.path.dirname(self.db_path) or ".", exist_ok=True)
         self.active_batch_id: Optional[int] = None
         self._init_schema()
 
@@ -529,9 +530,10 @@ class ContactsStore:
 class CampaignHistoryStore:
     """Persistent SQLite storage for campaigns and per-message send logs."""
 
-    def __init__(self, db_path: str = os.path.join("temp", "campaigns.db")):
-        self.db_path = db_path
-        os.makedirs(os.path.dirname(db_path) or ".", exist_ok=True)
+    def __init__(self, db_path: Optional[str] = None):
+        from src.app_paths import get_temp_path
+        self.db_path = db_path or get_temp_path("campaigns.db")
+        os.makedirs(os.path.dirname(self.db_path) or ".", exist_ok=True)
         self._init_schema()
 
     def _init_schema(self):

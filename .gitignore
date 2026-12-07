@@ -24,5 +24,9 @@ temp/
 *.sqlite3
 *.log
 
+# PyInstaller build artifacts
+build/
+dist/
+
 # Local agent tooling
 skills/

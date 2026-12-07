@@ -325,10 +325,11 @@ class GenerateNumbersDialog(QDialog):
 class AccountsDialog(QDialog):
     """Session cache manager for stored WhatsApp Web profiles in temp/cache."""
 
-    def __init__(self, translator: Translator, cache_dir: str = os.path.join("temp", "cache"), parent=None):
+    def __init__(self, translator: Translator, cache_dir: Optional[str] = None, parent=None):
         super().__init__(parent)
+        from src.app_paths import get_temp_path
         self.tr = translator
-        self.cache_dir = cache_dir
+        self.cache_dir = cache_dir or get_temp_path("cache")
         os.makedirs(self.cache_dir, exist_ok=True)
         self.setModal(True)
         self.setMinimumSize(440, 340)
@@ -374,9 +375,10 @@ class AccountsDialog(QDialog):
         root.addLayout(row)
 
     def _refresh(self):
+        from src.app_paths import get_temp_path
         self.list_widget.clear()
         items = []
-        chrome_profile = os.path.join("temp", "chrome_profile")
+        chrome_profile = get_temp_path("chrome_profile")
         if os.path.isdir(chrome_profile):
             items.append("Chrome Persistent Session (temp/chrome_profile)")
         files = sorted(f for f in os.listdir(self.cache_dir) if not f.startswith("."))
@@ -388,13 +390,14 @@ class AccountsDialog(QDialog):
         self.btn_delete.setEnabled(has_items)
 
     def _delete_selected(self):
+        from src.app_paths import get_temp_path
         item = self.list_widget.currentItem()
         if not item:
             return
         label = item.text()
         if label.startswith("Chrome Persistent Session"):
             import shutil
-            chrome_profile = os.path.join("temp", "chrome_profile")
+            chrome_profile = get_temp_path("chrome_profile")
             try:
                 if os.path.isdir(chrome_profile):
                     shutil.rmtree(chrome_profile)

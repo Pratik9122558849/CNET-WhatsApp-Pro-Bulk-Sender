@@ -105,6 +105,33 @@ All contacts, uploaded batches, guest names, WhatsApp availability statuses, and
 
 ---
 
+## Build Standalone Executable (No Python Required)
+
+You can run the packaged standalone build on machines without Python installed (Google Chrome still needs to be installed on the target PC for WhatsApp Web automation).
+
+- **Option A — Download pre-built Windows `.exe` from GitHub Actions**:
+  Open the **Actions** tab on GitHub (`Build Windows EXE`), open the latest workflow run, and download the `CNET-WhatsApp-Pro-Bulk-Sender-Windows-x64` zip archive. Extract it and run `CNET-WhatsApp-Pro-Bulk-Sender-releases.exe`.
+- **Option B — Build on Windows directly**:
+  Double-click `build_exe.bat`, or run:
+  ```bat
+  pyinstaller --noconfirm --clean --onedir --windowed --icon=src/logo.ico ^
+    --add-data "src\lang\translations.json;src\lang" ^
+    --add-data "src\logging.ini;src" ^
+    --add-data "src\logo.png;src" ^
+    --add-data "src\logo.ico;src" ^
+    --add-data "assets\cnet_logo.png;assets" ^
+    --hidden-import=pythonjsonlogger.jsonlogger ^
+    --hidden-import=src.logcolor ^
+    --hidden-import=PyQt5.sip ^
+    CNET-WhatsApp-Pro-Bulk-Sender-releases.py
+  ```
+- **Option C — Cross-platform spec build (Windows `.exe` on Windows / `.app` on macOS)**:
+  ```bash
+  pyinstaller --noconfirm --clean CNET-WhatsApp-Pro-Bulk-Sender-releases.spec
+  ```
+
+---
+
 ## Quick Usage Guide
 
 1. **Set Country Code (Optional)**: Enter your default country prefix (e.g., `+91`, `91`, `+1`) in the bottom-left sidebar before importing local phone numbers.

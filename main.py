@@ -9,6 +9,14 @@ from ui_modern.theme import apply_macos_dock_icon, build_app_icon, ensure_app_ic
 
 def main():
     log.info("===== CNET WhatsApp Pro – Bulk Sender v1.0 =====")
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+                "CNET.WhatsAppPro.BulkSender.1.0"
+            )
+        except Exception:
+            pass
     app = QApplication(sys.argv)
     app.setApplicationName("CNET WhatsApp Pro – Bulk Sender")
     app.setApplicationDisplayName("CNET WhatsApp Pro – Bulk Sender")

@@ -75,9 +75,11 @@ THEMES = {
 }
 
 
-ASSETS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "assets"))
+from src.app_paths import get_resource_path, get_temp_path
+
+ASSETS_DIR = get_resource_path("assets")
 APP_LOGO_PNG = os.path.join(ASSETS_DIR, "cnet_logo.png")
-SRC_LOGO_PNG = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src", "logo.png"))
+SRC_LOGO_PNG = get_resource_path("src", "logo.png")
 
 
 def render_app_logo_pixmap(size: int = 128) -> QPixmap:
@@ -174,14 +176,24 @@ def render_app_logo_pixmap(size: int = 128) -> QPixmap:
 
 
 def ensure_app_icon_files() -> str:
-    """Ensure assets/cnet_logo.png exists on disk and return its path."""
+    """Return path to app logo PNG, writing to writable temp path if bundled assets dir is read-only."""
+    if os.path.isfile(APP_LOGO_PNG):
+        return APP_LOGO_PNG
     try:
         os.makedirs(ASSETS_DIR, exist_ok=True)
         pix = render_app_logo_pixmap(512)
-        pix.save(APP_LOGO_PNG, "PNG")
+        if pix.save(APP_LOGO_PNG, "PNG"):
+            return APP_LOGO_PNG
     except Exception:
         pass
-    return APP_LOGO_PNG
+    fallback_png = get_temp_path("cnet_logo.png")
+    try:
+        pix = render_app_logo_pixmap(512)
+        pix.save(fallback_png, "PNG")
+        return fallback_png
+    except Exception:
+        pass
+    return SRC_LOGO_PNG if os.path.isfile(SRC_LOGO_PNG) else APP_LOGO_PNG
 
 
 def build_app_icon() -> QIcon:

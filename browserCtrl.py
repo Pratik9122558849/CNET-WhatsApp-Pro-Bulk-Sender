@@ -22,11 +22,14 @@ else:
     CREATE_NO_WINDOW = 0
 import chromedriver_autoinstaller
 from appLog import log
+from src.app_paths import get_temp_path
 
 
 try:
     log.info("browserCTRL start to dl")
-    chromedriver_autoinstaller.install()
+    _cd_dir = get_temp_path("chromedriver")
+    os.makedirs(_cd_dir, exist_ok=True)
+    chromedriver_autoinstaller.install(path=_cd_dir)
 except:
     log.exception("")
 CHROME = 1
@@ -61,11 +64,8 @@ class Web(QThread):
         self.remember = Remember
         self.isRunning = True
         self._paused = False
-        try:
-            if not os.path.exists('./temp/cache'):
-                os.makedirs('temp/cache/')
-        except:
-            os.makedirs('./temp/cache/')
+        self._cache_dir = get_temp_path("cache")
+        os.makedirs(self._cache_dir, exist_ok=True)
         # Save Session Section
         self.__platform = platform.system().lower()
         if self.__platform not in ('windows', 'linux', 'darwin'):
@@ -125,7 +125,7 @@ class Web(QThread):
         option = webdriver.ChromeOptions()
         option.add_argument("--disable-notifications")
         if self.remember:
-            profile_dir = os.path.abspath(os.path.join("temp", "chrome_profile"))
+            profile_dir = os.path.abspath(get_temp_path("chrome_profile"))
             os.makedirs(profile_dir, exist_ok=True)
             for lock_name in ("SingletonLock", "SingletonSocket", "SingletonCookie"):
                 lock_path = os.path.join(profile_dir, lock_name)
@@ -595,9 +595,9 @@ class Web(QThread):
         self.status_changed.emit('initializing')
         if self.remember:
             log.debug("remember")
-            cacheList = os.listdir('temp/cache/')
+            cacheList = os.listdir(self._cache_dir) if os.path.isdir(self._cache_dir) else []
             if len(cacheList) != 0:
-                self.access_by_file(f"./temp/cache/{cacheList[0]}")
+                self.access_by_file(os.path.join(self._cache_dir, cacheList[0]))
                 log.debug('recover')
             else:
                 self.driverBk()
@@ -1142,7 +1142,7 @@ class Web(QThread):
                     cacheName = str(random.randint(1, 9999999))
                     self.path = cacheName
                 self.save_profile(self.get_active_session(),
-                                  f"./temp/cache/{self.path}")
+                                  os.path.join(self._cache_dir, self.path))
                 log.debug('File saved.')
             log.debug("thread:", self.counter_start)
             self.EndWork.emit("-- Add Account completed --")

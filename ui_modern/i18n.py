@@ -165,11 +165,13 @@ EXTRA_STRINGS = {
 
 
 class Translator:
-    def __init__(self, json_path: str = os.path.join("src", "lang", "translations.json")):
+    def __init__(self, json_path: str = None):
+        from src.app_paths import get_resource_path
+        resolved_path = json_path or get_resource_path("src", "lang", "translations.json")
         self.languages = ["en", "hi"]
         self.data = {}
-        if os.path.exists(json_path):
-            with open(json_path, "r", encoding="utf8") as f:
+        if os.path.exists(resolved_path):
+            with open(resolved_path, "r", encoding="utf8") as f:
                 raw = json.load(f)
                 loaded_langs = [code for code in raw.get("languages", ["en", "hi"]) if code in ("en", "hi")]
                 self.languages = loaded_langs or ["en", "hi"]
