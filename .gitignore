@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS / OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/misc.xml
+.idea/workspace.xml
+.vscode/
+
+# Runtime user data, browser session & SQLite databases
+temp/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Local agent tooling
+skills/

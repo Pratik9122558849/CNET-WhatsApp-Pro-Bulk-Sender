@@ -1,0 +1,373 @@
+{
+  "languages": ["en", "hi"],
+  "translatables": {
+    "btn_import": {
+      "en": "Load",
+      "hi": "लोड करें"
+    },
+    "btn_import_ttp": {
+      "en": "Loading numberes list",
+      "hi": "नंबर सूची लोड करें"
+    },
+    "btn_gnarate": {
+      "en": "Generator",
+      "hi": "जनरेटर"
+    },
+    "btn_gnarate_ttp": {
+      "en": "Created list from a number range",
+      "hi": "नंबर रेंज से सूची बनाएं"
+    },
+    "btn_export": {
+      "en": "Export",
+      "hi": "एक्सपोर्ट"
+    },
+    "btn_export_ttp": {
+      "en": "Get output from program results",
+      "hi": "प्रोग्राम परिणामों को एक्सपोर्ट करें"
+    },
+    "btn_clear": {
+      "en": "Clear",
+      "hi": "साफ़ करें"
+    },
+    "btn_clear_ttp": {
+      "en": "Clear the list of numbers",
+      "hi": "नंबरों की सूची साफ़ करें"
+    },
+    "btn_acclist": {
+      "en": "Accounts List",
+      "hi": "अकाउंट सूची"
+    },
+    "btn_acclist_ttp": {
+      "en": "List of Stored Accounts",
+      "hi": "सहेजे गए अकाउंट्स की सूची"
+    },
+    "btn_start": {
+      "en": "Start",
+      "hi": "शुरू करें"
+    },
+    "btn_start_ttp": {
+      "en": "Start the program",
+      "hi": "प्रोग्राम शुरू करें"
+    },
+    "btn_stop": {
+      "en": "Stop",
+      "hi": "रोकें"
+    },
+    "btn_stop_ttp": {
+      "en": "Stop the program",
+      "hi": "प्रोग्राम रोकें"
+    },
+    "whatsAppNumbers": {
+      "en": "Numbers List",
+      "hi": "नंबर सूची"
+    },
+    "label_count_txt": {
+      "en": "Total",
+      "hi": "कुल"
+    },
+    "label_count_txt_3": {
+      "en": "Reviewed",
+      "hi": "समीक्षित"
+    },
+    "label_count_txt_4": {
+      "en": "Successful",
+      "hi": "सफल"
+    },
+    "label_count_txt_5": {
+      "en": "Unsuccessful",
+      "hi": "असफल"
+    },
+    "textBrowser": {
+      "en": "You can use the number check feature to check your list of numbers to identify numbers that have WhatsApp accounts",
+      "hi": "आप अपने नंबरों की सूची में WhatsApp अकाउंट वाले नंबर पहचानने के लिए नंबर जांच सुविधा का उपयोग कर सकते हैं"
+    },
+    "start_tab_a": {
+      "en": "Check",
+      "hi": "जांचें"
+    },
+    "start_tab_m": {
+      "en": "Text Message",
+      "hi": "टेक्स्ट संदेश"
+    },
+    "start_tab_i": {
+      "en": "Image",
+      "hi": "इमेज"
+    },
+    "frame_LCD_label": {
+      "en": "Instant app review statistics",
+      "hi": "लाइव ऐप समीक्षा आँकड़े"
+    },
+    "frame_LCD": {
+      "en": "Instant app  statistics",
+      "hi": "लाइव ऐप आँकड़े"
+    },
+    "LogBox": {
+      "en": "Program activity reviewreport",
+      "hi": "प्रोग्राम गतिविधि रिपोर्ट"
+    },
+    "frame_msg": {
+      "en": "List of numbers that are checked in the program",
+      "hi": "प्रोग्राम में जांचे जाने वाले नंबरों की सूची"
+    },
+    "tab_Analyz_ttp": {
+      "en": "Number list check",
+      "hi": "नंबर सूची जांच"
+    },
+    "btn_close": {
+      "en": "Close the app",
+      "hi": "ऐप बंद करें"
+    },
+    "btn_min": {
+      "en": "Minimize",
+      "hi": "छोटा करें"
+    },
+    "btn_maxmin": {
+      "en": "Application window mode",
+      "hi": "एप्लिकेशन विंडो मोड"
+    },
+    "label": {
+      "en": "The text of the message",
+      "hi": "संदेश का टेक्स्ट"
+    },
+    "textMSG": {
+      "en": "The text of your message to send",
+      "hi": "भेजने के लिए अपना संदेश लिखें"
+    },
+    "label_2": {
+      "en": "Interrupt time of each post between",
+      "hi": "प्रत्येक संदेश के बीच अंतराल"
+    },
+    "label_3": {
+      "en": "and",
+      "hi": "और"
+    },
+    "sleepMax": {
+      "en": "Most downtime",
+      "hi": "अधिकतम अंतराल"
+    },
+    "sleepMin": {
+      "en": "Shortest downtime",
+      "hi": "न्यूनतम अंतराल"
+    },
+    "label_11": {
+      "en": "Interrupt time of each post between",
+      "hi": "प्रत्येक संदेश के बीच अंतराल"
+    },
+    "label_10": {
+      "en": "and",
+      "hi": "और"
+    },
+    "label_caption": {
+      "en": "Enter your caption if needed",
+      "hi": "यदि आवश्यक हो तो कैप्शन दर्ज करें"
+    },
+    "caption_ttp": {
+      "en": "Caption of your desired image",
+      "hi": "अपनी चुनी हुई इमेज का कैप्शन"
+    },
+    "btn_img": {
+      "en": "Select Image",
+      "hi": "इमेज चुनें"
+    },
+    "btn_img_ttp": {
+      "en": "Select an image to send",
+      "hi": "भेजने के लिए इमेज चुनें"
+    },
+    "tab_msg": {
+      "en": "Send text message",
+      "hi": "टेक्स्ट संदेश भेजें"
+    },
+    "tab_img": {
+      "en": "Send image",
+      "hi": "इमेज भेजें"
+    },
+    "areaCode": {
+      "en": "If your listing does not include your country code prefix\n you can enter your country code here to add to all of your listing numbers when loading",
+      "hi": "यदि आपकी सूची में देश का कोड शामिल नहीं है,\nतो लोड करते समय सभी नंबरों में जोड़ने के लिए यहाँ देश का कोड दर्ज करें"
+    },
+    "areacode_hldr": {
+      "en": "Area Code",
+      "hi": "देश कोड"
+    },
+    "langs": {
+      "en": "Set the program language",
+      "hi": "प्रोग्राम की भाषा चुनें"
+    },
+    "fia_btn_addnewtel_phdr": {
+      "en": "New Account Number",
+      "hi": "नया अकाउंट नंबर"
+    },
+    "fia_btn_importaccount": {
+      "en": "Add new account",
+      "hi": "नया अकाउंट जोड़ें"
+    },
+    "fia_btn_importaccount_ttp": {
+      "en": "Select number to load",
+      "hi": "लोड करने के लिए नंबर चुनें"
+    },
+    "fia_label_2": {
+      "en": "List of saved accounts",
+      "hi": "सहेजे गए अकाउंट्स की सूची"
+    },
+    "btn_cancel": {
+      "en": "Cancel",
+      "hi": "रद्द करें"
+    },
+    "fia_btn_import_cancel_ttp": {
+      "en": "Cancelation of Number loading operations",
+      "hi": "नंबर लोड करने की प्रक्रिया रद्द करें"
+    },
+    "fi_label": {
+      "en": "Upload phone number from file",
+      "hi": "फ़ाइल से फ़ोन नंबर अपलोड करें"
+    },
+    "fi_btn_importFile": {
+      "en": "Select File",
+      "hi": "फ़ाइल चुनें"
+    },
+    "fi_btn_importFile_ttp": {
+      "en": "Select file to Loading",
+      "hi": "लोड करने के लिए फ़ाइल चुनें"
+    },
+    "fi_label_2": {
+      "en": "Manually enter phone number",
+      "hi": "फ़ोन नंबर मैन्युअल रूप से दर्ज करें"
+    },
+    "fi_btn_importManual": {
+      "en": "Loading",
+      "hi": "लोड करें"
+    },
+    "fi_btn_importManual_ttp": {
+      "en": "Loading entered numbers",
+      "hi": "दर्ज किए गए नंबर लोड करें"
+    },
+    "fi_btn_import_cancel_ttp": {
+      "en": "Cancel number loading operation",
+      "hi": "नंबर लोड करने की प्रक्रिया रद्द करें"
+    },
+    "fi_manualNumber_ttp": {
+      "en": "Enter your phone numbers and separate them with a line break (Enter)",
+      "hi": "अपने फ़ोन नंबर दर्ज करें और प्रत्येक को नई लाइन (Enter) से अलग करें"
+    },
+    "frm_label": {
+      "en": "First Phone Number",
+      "hi": "पहला फ़ोन नंबर"
+    },
+    "frm_label_2": {
+      "en": "Count of generate",
+      "hi": "जनरेट करने की संख्या"
+    },
+    "frm_generate_num": {
+      "en": "Enter your first desired number without 0",
+      "hi": "बिना 0 के अपना पहला वांछित नंबर दर्ज करें"
+    },
+    "frm_generate_count": {
+      "en": "Enter the number you want to create the list of numbers",
+      "hi": "बनाए जाने वाले नंबरों की कुल संख्या दर्ज करें"
+    },
+    "frm_btn_g_ok": {
+      "en": "Confirmation",
+      "hi": "पुष्टि करें"
+    },
+    "frm_btn_g_ok_ttp": {
+      "en": "Create list",
+      "hi": "सूची बनाएं"
+    },
+    "frm_btn_g_cancel_ttp": {
+      "en": "Cancel operations",
+      "hi": "प्रक्रिया रद्द करें"
+    },
+    "tb_header_tel": {
+      "en": "Number",
+      "hi": "नंबर"
+    },
+    "tb_header_st": {
+      "en": "Status",
+      "hi": "स्थिति"
+    },
+    "tb_header_ress": {
+      "en": "Result",
+      "hi": "परिणाम"
+    },
+    "listloader_err": {
+      "en": "Error loading numbers! \nTry again",
+      "hi": "नंबर लोड करने में त्रुटि!\nपुनः प्रयास करें"
+    },
+    "msgerr_ok": {
+      "en": "       OK       ",
+      "hi": "       ठीक है       "
+    },
+    "analyz_err": {
+      "en": "Error in number check",
+      "hi": "नंबर जांच में त्रुटि"
+    },
+    "msg_err": {
+      "en": "Error sending text message!",
+      "hi": "टेक्स्ट संदेश भेजने में त्रुटि!"
+    },
+    "img_err": {
+      "en": "Error sending image!",
+      "hi": "इमेज भेजने में त्रुटि!"
+    },
+    "inputxt_err": {
+      "en": "Enter the text of your message first",
+      "hi": "पहले अपने संदेश का टेक्स्ट दर्ज करें"
+    },
+    "inputimg_err": {
+      "en": "First select your image to send",
+      "hi": "पहले भेजने के लिए इमेज चुनें"
+    },
+    "per_err": {
+      "en": "You do not have permission to use the app!",
+      "hi": "आपको इस ऐप का उपयोग करने की अनुमति नहीं है!"
+    },
+    "ldlist_err": {
+      "en": "First load your list of numbers",
+      "hi": "पहले अपने नंबरों की सूची लोड करें"
+    },
+    "export_err": {
+      "en": "Could not find item to extract from list",
+      "hi": "सूची से एक्सपोर्ट करने के लिए कोई आइटम नहीं मिला"
+    },
+    "generate_err": {
+      "en": "You must enter the first number you want",
+      "hi": "आपको पहला वांछित नंबर दर्ज करना होगा"
+    },
+    "load_sucs": {
+      "en": "List loaded successfully",
+      "hi": "सूची सफलतापूर्वक लोड हो गई"
+    },
+    "slctnums_err": {
+      "en": "You must select the desired phone number, or enter it manually",
+      "hi": "आपको वांछित फ़ोन नंबर चुनना होगा या मैन्युअल रूप से दर्ज करना होगा"
+    },
+    "acc_num": {
+      "en": "Please enter your new account number to save",
+      "hi": "सहेजने के लिए कृपया अपना नया अकाउंट नंबर दर्ज करें"
+    },
+    "net_err": {
+      "en": "You are not connected to the Internet! \nMake sure you are connected to the Internet",
+      "hi": "आप इंटरनेट से कनेक्ट नहीं हैं!\nसुनिश्चित करें कि आपका इंटरनेट चालू है"
+    },
+    "export_sucs": {
+      "en": "Data extraction was successful",
+      "hi": "डेटा एक्सपोर्ट सफलतापूर्वक पूरा हुआ"
+    },
+    "listcreate_sucs": {
+      "en": "List created successfully",
+      "hi": "सूची सफलतापूर्वक बन गई"
+    },
+    "num_valid": {
+      "en": "Be careful in entering the first number (phone number format)",
+      "hi": "पहला नंबर सही फ़ोन नंबर फ़ॉर्मेट में दर्ज करें"
+    },
+    "num_load_err": {
+      "en": "Error entering phone number! \nPlease make sure the numbers are entered correctly",
+      "hi": "फ़ोन नंबर दर्ज करने में त्रुटि!\nकृपया सुनिश्चित करें कि नंबर सही ढंग से दर्ज किए गए हैं"
+    },
+    "undefine_feature": {
+      "en": "This feature has not been completed for app\nIf you need this feature from the app, you can send me a message to customize the app\nWhatsApp: +1(513)437-6572\nTelegram ID: @Hiding",
+      "hi": "यह सुविधा अभी ऐप में पूर्ण नहीं हुई है\nकस्टमाइज़ेशन के लिए संपर्क करें"
+    }
+  }
+}
