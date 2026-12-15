@@ -109,8 +109,8 @@ All contacts, uploaded batches, guest names, WhatsApp availability statuses, and
 
 You can run the packaged standalone build on machines without Python installed (Google Chrome still needs to be installed on the target PC for WhatsApp Web automation).
 
-- **Option A — Download pre-built Windows `.exe` from GitHub Actions**:
-  Open the **Actions** tab on GitHub (`Build Windows EXE`), open the latest workflow run, and download the `CNET-WhatsApp-Pro-Bulk-Sender-Windows-x64` zip archive. Extract it and run `CNET-WhatsApp-Pro-Bulk-Sender-releases.exe`.
+- **Option A — Build and release from GitHub Actions**:
+  Open the **Actions** tab on GitHub (`Build desktop apps`) and choose **Run workflow**. Enter a numeric version such as `1.2.0`; the workflow builds the Windows app/installer and macOS `.dmg`/`.pkg`, then creates a `v1.2.0` GitHub Release with all installers attached. Pushing a `v*` tag also builds and publishes that tagged version. Pushes to `main`/`master` create downloadable build artifacts without publishing a release. Selenium is included in both frozen apps; the Windows build also bundles Chrome for Testing and its matching ChromeDriver. The macOS app uses Chrome installed on the target Mac.
 - **Option B — Build a Windows app and setup installer**:
   Install [Inno Setup 6](https://jrsoftware.org/isinfo.php) on a Windows 10/11 x64 build machine with internet access, then double-click `build_exe.bat`. The script downloads the current matching Chrome for Testing and ChromeDriver Windows x64 builds, then creates the standalone app folder under `dist/` and the install wizard at `dist/installer/CNET-WhatsApp-Pro-Bulk-Sender-Setup-v1.0.exe`. The installer includes the portable browser, app icon, CNET Infosystem publisher details, Start Menu shortcut, optional desktop shortcut, and an option to launch after installation. The executable's file properties identify CNET Infosystem and developer Pratik Shourabh. Because it includes Chrome, the installer is substantially larger than the app-only build; rebuild periodically to bundle browser security updates.
 

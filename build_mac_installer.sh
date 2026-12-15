@@ -8,7 +8,7 @@ export PYINSTALLER_CONFIG_DIR="${PYINSTALLER_CONFIG_DIR:-${ROOT_DIR}/build/pyins
 
 APP_NAME="CNET WhatsApp Pro – Bulk Sender.app"
 APP_BUNDLE="dist/${APP_NAME}"
-VERSION="1.0"
+VERSION="${APP_VERSION:-1.0.0}"
 IDENTIFIER="com.cnetinfosystem.whatsapppro"
 
 DMG_PATH="dist/CNET-WhatsApp-Pro-Bulk-Sender-v${VERSION}-macOS.dmg"
@@ -64,7 +64,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-se
 h2 { color: #059669; margin-bottom: 8px; }
 </style></head>
 <body>
-<h2>CNET WhatsApp Pro – Bulk Sender v1.0</h2>
+<h2>CNET WhatsApp Pro – Bulk Sender v${VERSION}</h2>
 <p>This installer places <strong>CNET WhatsApp Pro – Bulk Sender.app</strong> into your <strong>Applications</strong> folder.</p>
 <ul>
   <li>No Python installation required.</li>
@@ -148,7 +148,7 @@ if [[ ! -d "$SRC_APP" ]]; then
 fi
 
 CHOICE=$(osascript <<'APPLESCRIPT'
-set choiceResult to button returned of (display dialog "Install CNET WhatsApp Pro – Bulk Sender v1.0 into Applications?" buttons {"Cancel", "User (~/Applications)", "All Users (/Applications)"} default button "All Users (/Applications)" with title "CNET WhatsApp Pro Installer")
+set choiceResult to button returned of (display dialog "Install CNET WhatsApp Pro – Bulk Sender v__APP_VERSION__ into Applications?" buttons {"Cancel", "User (~/Applications)", "All Users (/Applications)"} default button "All Users (/Applications)" with title "CNET WhatsApp Pro Installer")
 return choiceResult
 APPLESCRIPT
 ) || exit 0
@@ -180,6 +180,7 @@ if [[ "${LAUNCH:-}" == "Open App" ]]; then
   open -a "$DEST_APP"
 fi
 CMD
+sed -i '' "s/__APP_VERSION__/${VERSION}/g" "${DMG_STAGE}/Install to Applications.command"
 chmod +x "${DMG_STAGE}/Install to Applications.command"
 
 if [[ -f "assets/cnet_logo.icns" ]]; then

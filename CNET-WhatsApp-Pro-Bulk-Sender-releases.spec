@@ -3,6 +3,8 @@ import os
 import sys
 from PyInstaller.utils.hooks import collect_all
 
+APP_VERSION = os.environ.get("APP_VERSION", "1.0.0")
+
 block_cipher = None
 
 datas = [
@@ -95,8 +97,8 @@ if sys.platform == "darwin":
         info_plist={
             "CFBundleName": "CNET WhatsApp Pro – Bulk Sender",
             "CFBundleDisplayName": "CNET WhatsApp Pro – Bulk Sender",
-            "CFBundleShortVersionString": "1.0",
-            "CFBundleVersion": "1.0",
+            "CFBundleShortVersionString": APP_VERSION,
+            "CFBundleVersion": APP_VERSION,
             "NSHighResolutionCapable": True,
         },
     )

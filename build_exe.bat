@@ -1,5 +1,6 @@
 @echo off
 setlocal enabledelayedexpansion
+if not defined APP_VERSION set "APP_VERSION=1.0.0"
 
 echo ========================================================
 echo Building CNET WhatsApp Pro - Bulk Sender (Windows .exe)
@@ -28,6 +29,13 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo Preparing executable version metadata for %APP_VERSION%...
+powershell -NoProfile -Command "$v=$env:APP_VERSION; $p=$v.Split('.'); $tuple='(' + ($p -join ', ') + ', 0)'; $content=(Get-Content windows_version_info.txt -Raw).Replace('(1, 0, 0, 0)',$tuple).Replace('1.0.0.0',($v+'.0')); New-Item -ItemType Directory -Force build | Out-Null; Set-Content -Path build\windows_version_info.txt -Value $content"
+if errorlevel 1 (
+    echo [ERROR] Could not prepare executable version metadata.
+    exit /b 1
+)
+
 echo Running PyInstaller (--onedir --windowed --icon=src/logo.ico)...
 python -m PyInstaller ^
   --noconfirm ^
@@ -35,7 +43,7 @@ python -m PyInstaller ^
   --onedir ^
   --windowed ^
   --icon=src/logo.ico ^
-  --version-file=windows_version_info.txt ^
+  --version-file=build\windows_version_info.txt ^
   --name=CNET-WhatsApp-Pro-Bulk-Sender-releases ^
   --add-data "src\lang\translations.json;src\lang" ^
   --add-data "src\logging.ini;src" ^
@@ -69,7 +77,7 @@ if not exist "%ISCC%" (
 )
 
 echo Creating setup installer with Inno Setup...
-"%ISCC%" windows_installer.iss
+"%ISCC%" windows_installer.iss /DAppVersion=%APP_VERSION%
 if errorlevel 1 (
     echo [ERROR] Installer compilation failed.
     exit /b 1
@@ -79,5 +87,5 @@ echo.
 echo [SUCCESS] Standalone Windows folder built at:
 echo   dist\CNET-WhatsApp-Pro-Bulk-Sender-releases\CNET-WhatsApp-Pro-Bulk-Sender-releases.exe
 echo Setup installer built at:
-echo   dist\installer\CNET-WhatsApp-Pro-Bulk-Sender-Setup-v1.0.exe
-pause
+echo   dist\installer\CNET-WhatsApp-Pro-Bulk-Sender-Setup-v%APP_VERSION%.exe
+if not defined GITHUB_ACTIONS pause

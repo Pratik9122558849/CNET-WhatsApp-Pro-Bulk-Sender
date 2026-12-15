@@ -1,5 +1,7 @@
 #define AppName "CNET WhatsApp Pro - Bulk Sender"
-#define AppVersion "1.0"
+#ifndef AppVersion
+  #define AppVersion "1.0.0"
+#endif
 #define AppPublisher "CNET Infosystem"
 #define AppExeName "CNET-WhatsApp-Pro-Bulk-Sender-releases.exe"
 
