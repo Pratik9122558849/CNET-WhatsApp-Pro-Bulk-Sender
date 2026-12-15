@@ -170,7 +170,7 @@ class ModernMainWindow(QMainWindow):
     def _build_sidebar(self) -> QFrame:
         sidebar = QFrame()
         sidebar.setObjectName("Sidebar")
-        sidebar.setFixedWidth(230)
+        sidebar.setFixedWidth(205)
         layout = QVBoxLayout(sidebar)
         layout.setContentsMargins(16, 18, 16, 16)
         layout.setSpacing(10)
@@ -180,7 +180,7 @@ class ModernMainWindow(QMainWindow):
         brand_card.setProperty("card", True)
         brand_row = QHBoxLayout(brand_card)
         brand_row.setContentsMargins(10, 10, 10, 10)
-        brand_row.setSpacing(10)
+        brand_row.setSpacing(8)
 
         icon_lbl = QLabel()
         logo_pix = render_app_logo_pixmap(96)
@@ -194,16 +194,16 @@ class ModernMainWindow(QMainWindow):
         self.lbl_brand = QLabel(self.tr.t("brand_name"))
         self.lbl_brand.setObjectName("BrandTitle")
         self.lbl_brand.setWordWrap(True)
-        self.lbl_brand.setStyleSheet("font-size: 14px; font-weight: 800;")
+        self.lbl_brand.setStyleSheet("font-size: 12px; font-weight: 800;")
 
         sub_row = QHBoxLayout()
-        sub_row.setSpacing(6)
+        sub_row.setSpacing(4)
         self.lbl_brand_sub = QLabel(self.tr.t("brand_sub"))
         self.lbl_brand_sub.setObjectName("MutedLabel")
-        self.lbl_brand_sub.setStyleSheet("font-size: 11.5px; font-weight: 600;")
+        self.lbl_brand_sub.setStyleSheet("font-size: 10px; font-weight: 600;")
         self.lbl_version = QLabel(f"v{self.VERSION}")
         self.lbl_version.setObjectName("VersionPill")
-        self.lbl_version.setFixedWidth(40)
+        self.lbl_version.setFixedWidth(36)
         self.lbl_version.setAlignment(Qt.AlignCenter)
         sub_row.addWidget(self.lbl_brand_sub)
         sub_row.addWidget(self.lbl_version)
@@ -287,7 +287,7 @@ class ModernMainWindow(QMainWindow):
         bar.setObjectName("HeaderBar")
         bar.setMinimumHeight(64)
         layout = QHBoxLayout(bar)
-        layout.setContentsMargins(24, 12, 24, 12)
+        layout.setContentsMargins(16, 8, 16, 8)
         layout.setSpacing(14)
 
         title_col = QVBoxLayout()
@@ -329,12 +329,12 @@ class ModernMainWindow(QMainWindow):
     def _build_campaigns_page(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(24, 18, 24, 18)
-        layout.setSpacing(14)
+        layout.setContentsMargins(14, 10, 14, 10)
+        layout.setSpacing(8)
 
         # Row 1: 4 KPI StatCards + Donut Chart Card
         kpi_row = QHBoxLayout()
-        kpi_row.setSpacing(12)
+        kpi_row.setSpacing(8)
 
         self.card_total = StatCard("Total", "Contacts loaded", "#3B82F6")
         self.card_reviewed = StatCard("Reviewed", "Processed so far", "#8B5CF6")
@@ -358,8 +358,8 @@ class ModernMainWindow(QMainWindow):
         progress_card = QFrame()
         progress_card.setProperty("card", True)
         p_layout = QVBoxLayout(progress_card)
-        p_layout.setContentsMargins(16, 12, 16, 12)
-        p_layout.setSpacing(10)
+        p_layout.setContentsMargins(12, 8, 12, 8)
+        p_layout.setSpacing(6)
 
         p_top = QHBoxLayout()
         self.lbl_progress_title = QLabel(self.tr.t("progress_title"))
@@ -377,18 +377,21 @@ class ModernMainWindow(QMainWindow):
         p_bottom.setSpacing(12)
 
         self.progress_bar = QProgressBar()
-        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setObjectName("CampaignProgressBar")
+        self.progress_bar.setRange(0, 1)
         self.progress_bar.setValue(0)
         self.progress_bar.setTextVisible(False)
         self.progress_bar.setFixedHeight(12)
 
         self.btn_start = QPushButton("▶  " + self.tr.t("btn_start"))
+        self.btn_start.setObjectName("CampaignStartButton")
         self.btn_start.setProperty("variant", "primary")
         self.btn_start.setCursor(Qt.PointingHandCursor)
         self.btn_start.setMinimumWidth(115)
         self.btn_start.clicked.connect(self._on_start_campaign)
 
         self.btn_pause = QPushButton("⏸  " + self.tr.t("pause"))
+        self.btn_pause.setObjectName("CampaignPauseButton")
         self.btn_pause.setProperty("variant", "warning")
         self.btn_pause.setCursor(Qt.PointingHandCursor)
         self.btn_pause.setEnabled(False)
@@ -396,6 +399,7 @@ class ModernMainWindow(QMainWindow):
         self.btn_pause.clicked.connect(self._on_pause_resume)
 
         self.btn_stop = QPushButton("■  " + self.tr.t("btn_stop"))
+        self.btn_stop.setObjectName("CampaignStopButton")
         self.btn_stop.setProperty("variant", "danger")
         self.btn_stop.setCursor(Qt.PointingHandCursor)
         self.btn_stop.setEnabled(False)
@@ -418,8 +422,8 @@ class ModernMainWindow(QMainWindow):
         composer_card = QFrame()
         composer_card.setProperty("card", True)
         comp_layout = QVBoxLayout(composer_card)
-        comp_layout.setContentsMargins(16, 14, 16, 14)
-        comp_layout.setSpacing(10)
+        comp_layout.setContentsMargins(12, 10, 12, 10)
+        comp_layout.setSpacing(6)
 
         self.mode_tabs = QTabWidget()
 
@@ -554,8 +558,8 @@ class ModernMainWindow(QMainWindow):
         results_card = QFrame()
         results_card.setProperty("card", True)
         res_layout = QVBoxLayout(results_card)
-        res_layout.setContentsMargins(16, 14, 16, 14)
-        res_layout.setSpacing(8)
+        res_layout.setContentsMargins(12, 10, 12, 10)
+        res_layout.setSpacing(6)
 
         batch_bar = QHBoxLayout()
         batch_bar.setSpacing(6)
@@ -614,7 +618,7 @@ class ModernMainWindow(QMainWindow):
         self.table_campaign.setAlternatingRowColors(True)
         self.table_campaign.setSelectionBehavior(QTableView.SelectRows)
         self.table_campaign.verticalHeader().setVisible(False)
-        self.table_campaign.verticalHeader().setDefaultSectionSize(34)
+        self.table_campaign.verticalHeader().setDefaultSectionSize(29)
         self.table_campaign.horizontalHeader().setSectionResizeMode(0, QHeaderView.Fixed)
         self.table_campaign.setColumnWidth(0, 38)
         self.table_campaign.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeToContents)
@@ -1182,12 +1186,21 @@ class ModernMainWindow(QMainWindow):
 
     def _apply_theme(self, theme_name: str):
         self.current_theme = theme_name
-        app = QApplication.instance()
-        if app:
-            app.setStyleSheet(get_stylesheet(theme_name))
+        # Keep the theme stylesheet scoped to this window. Applying it to the
+        # whole QApplication forces Qt to re-polish every top-level window.
+        self.setStyleSheet(get_stylesheet(theme_name))
         self.donut_chart.set_theme(theme_name)
         self.contacts_model.set_theme(theme_name)
         self.campaign_history_model.set_theme(theme_name)
+        # Theme changes affect model-provided foreground colors. Repaint only
+        # the visible table regions instead of emitting dataChanged for every
+        # saved contact and campaign row.
+        for table in (
+            self.table_campaign,
+            self.table_contacts_full,
+            self.table_campaign_history,
+        ):
+            table.viewport().update()
         self.btn_theme.setText(
             ("☀️  " + self.tr.t("theme_light")) if theme_name == "dark" else ("🌙  " + self.tr.t("theme_dark"))
         )
@@ -1817,12 +1830,19 @@ class ModernMainWindow(QMainWindow):
         selected_contacts = self.contacts_model.get_selected_contacts(
             batch_id=active_batch_id if active_batch_id > 0 else None
         )
+        # A number check is complete once WhatsApp availability is known. Keep
+        # selected contacts available for later messaging, but don't re-check them.
+        tab_idx = self.mode_tabs.currentIndex()
+        if tab_idx == 0:
+            selected_contacts = [
+                c for c in selected_contacts
+                if c.get("wa_status", "unknown") not in ("available", "not_available")
+            ]
         targets = [c["num"] for c in selected_contacts]
         if not targets:
             show_alert(self, self.tr.t("btn_start"), self.tr.t("no_selected_contacts"), "warning")
             return
 
-        tab_idx = self.mode_tabs.currentIndex()
         remember = self.chk_remember.isChecked()
 
         if tab_idx == 0:
@@ -2034,9 +2054,10 @@ class ModernMainWindow(QMainWindow):
         self._refresh_selection_labels()
 
         if self._campaign_total > 0:
-            pct = int(round((self._campaign_processed / self._campaign_total) * 100))
-            self.progress_bar.setValue(min(100, pct))
+            self.progress_bar.setRange(0, self._campaign_total)
+            self.progress_bar.setValue(min(self._campaign_total, self._campaign_processed))
         else:
+            self.progress_bar.setRange(0, 1)
             self.progress_bar.setValue(0)
         self._refresh_progress_strip()
 

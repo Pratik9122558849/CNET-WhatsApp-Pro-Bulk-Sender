@@ -319,16 +319,16 @@ def get_stylesheet(theme_name: str = "dark") -> str:
     QLabel#VersionPill {{
         background-color: {t["accent_soft"]};
         color: {t["accent_text"]};
-        border-radius: 6px;
-        padding: 2px 7px;
-        font-size: 11px;
+        border-radius: 5px;
+        padding: 1px 5px;
+        font-size: 9px;
         font-weight: 700;
     }}
 
     /* Sidebar nav buttons */
     QPushButton[nav="true"] {{
         text-align: left;
-        padding: 10px 14px;
+        padding: 7px 10px;
         border-radius: 9px;
         border: none;
         background-color: transparent;
@@ -352,7 +352,7 @@ def get_stylesheet(theme_name: str = "dark") -> str:
         color: {t["text_primary"]};
         border: 1px solid {t["border_strong"]};
         border-radius: 8px;
-        padding: 8px 14px;
+        padding: 6px 10px;
         font-weight: 600;
         font-size: 12.5px;
     }}
@@ -385,6 +385,11 @@ def get_stylesheet(theme_name: str = "dark") -> str:
     QPushButton[variant="warning"]:hover {{
         background-color: {t["warning_hover"]};
     }}
+    QPushButton[variant="warning"]:disabled {{
+        background-color: {t["warning"]};
+        color: #111827;
+        border: none;
+    }}
 
     QPushButton[variant="danger"] {{
         background-color: {t["danger"]};
@@ -394,6 +399,37 @@ def get_stylesheet(theme_name: str = "dark") -> str:
     QPushButton[variant="danger"]:hover {{
         background-color: {t["danger_hover"]};
     }}
+    QPushButton[variant="danger"]:disabled {{
+        background-color: {t["danger"]};
+        color: #FFFFFF;
+        border: none;
+    }}
+
+    /* Keep campaign controls visibly colored in every state. */
+    QPushButton#CampaignStartButton,
+    QPushButton#CampaignStartButton:disabled {{
+        background-color: {t["accent_soft"]};
+        color: {t["accent_text"]};
+        border: 1px solid {t["accent_text"]};
+        border-radius: 8px;
+    }}
+    QPushButton#CampaignStartButton:hover {{ background-color: {t["bg_hover"]}; }}
+    QPushButton#CampaignPauseButton,
+    QPushButton#CampaignPauseButton:disabled {{
+        background-color: {t["warning_soft"]};
+        color: {t["warning_hover"]};
+        border: 1px solid {t["warning_hover"]};
+        border-radius: 8px;
+    }}
+    QPushButton#CampaignPauseButton:hover {{ background-color: {t["bg_hover"]}; }}
+    QPushButton#CampaignStopButton,
+    QPushButton#CampaignStopButton:disabled {{
+        background-color: {t["danger_soft"]};
+        color: {t["danger_hover"]};
+        border: 1px solid {t["danger_hover"]};
+        border-radius: 8px;
+    }}
+    QPushButton#CampaignStopButton:hover {{ background-color: {t["bg_hover"]}; }}
 
     QPushButton[variant="ghost"] {{
         background-color: transparent;
@@ -505,6 +541,7 @@ def get_stylesheet(theme_name: str = "dark") -> str:
     QProgressBar::chunk {{
         background-color: {t["accent"]};
         border-radius: 5px;
+        min-width: 2px;
     }}
 
     /* Table View */

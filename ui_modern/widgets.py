@@ -17,8 +17,8 @@ class StatCard(QFrame):
         self._accent_color = accent_color
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 14, 16, 14)
-        layout.setSpacing(6)
+        layout.setContentsMargins(10, 8, 10, 8)
+        layout.setSpacing(4)
 
         top_row = QHBoxLayout()
         top_row.setSpacing(8)
@@ -36,7 +36,7 @@ class StatCard(QFrame):
         top_row.addStretch()
 
         self.value_lbl = QLabel("0")
-        self.value_lbl.setStyleSheet("font-size: 26px; font-weight: 800;")
+        self.value_lbl.setStyleSheet("font-size: 22px; font-weight: 800;")
 
         self.sub_lbl = QLabel(subtitle)
         self.sub_lbl.setObjectName("MutedLabel")
@@ -61,8 +61,8 @@ class DonutProgressChart(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setMinimumSize(130, 130)
-        self.setMaximumSize(150, 150)
+        self.setMinimumSize(96, 96)
+        self.setMaximumSize(112, 112)
         self._total = 0
         self._success = 0
         self._failed = 0
@@ -174,8 +174,6 @@ class ContactsTableModel(QAbstractTableModel):
 
     def set_theme(self, theme_name: str):
         self._theme = theme_name
-        if self._rows:
-            self.dataChanged.emit(self.index(0, 0), self.index(len(self._rows) - 1, 5))
 
     def set_headers(self, headers: List[str]):
         self._headers = headers
@@ -492,8 +490,6 @@ class CampaignMessagesTableModel(QAbstractTableModel):
 
     def set_theme(self, theme_name: str):
         self._theme = theme_name
-        if self._rows:
-            self.dataChanged.emit(self.index(0, 0), self.index(len(self._rows) - 1, 4))
 
     def set_headers(self, headers: List[str]):
         self._headers = headers
