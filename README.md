@@ -124,7 +124,7 @@ You can run the packaged standalone build on machines without Python installed (
     --add-data "assets\cnet_logo.png;assets" ^
     --hidden-import=pythonjsonlogger.jsonlogger ^
     --hidden-import=src.logcolor ^
-    --hidden-import=PyQt5.sip ^
+    --hidden-import=PyQt5.sip --collect-all selenium ^
     CNET-WhatsApp-Pro-Bulk-Sender-releases.py
   ```
 - **Option C — Cross-platform spec build (Windows `.exe` on Windows / `.app` on macOS)**:

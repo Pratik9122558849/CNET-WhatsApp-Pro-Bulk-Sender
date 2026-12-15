@@ -11,12 +11,18 @@ if errorlevel 1 (
     exit /b 1
 )
 
+if not exist "%~dp0download_windows_browser.ps1" (
+    echo [ERROR] download_windows_browser.ps1 is missing.
+    echo Download the complete updated project folder, including this PowerShell file, then run this script again.
+    exit /b 1
+)
+
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m pip install pyinstaller pillow
 
 echo Downloading portable Chrome and matching ChromeDriver...
-powershell -NoProfile -ExecutionPolicy Bypass -File download_windows_browser.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0download_windows_browser.ps1"
 if errorlevel 1 (
     echo [ERROR] Chrome for Testing download or extraction failed.
     exit /b 1
@@ -38,7 +44,7 @@ python -m PyInstaller ^
   --add-data "assets\cnet_logo.png;assets" ^
   --hidden-import=pythonjsonlogger.jsonlogger ^
   --hidden-import=src.logcolor ^
-  --hidden-import=PyQt5.sip ^
+  --hidden-import=PyQt5.sip --collect-all selenium ^
   CNET-WhatsApp-Pro-Bulk-Sender-releases.py
 
 if errorlevel 1 (
