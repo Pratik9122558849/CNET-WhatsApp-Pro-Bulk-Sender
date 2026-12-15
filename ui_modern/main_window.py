@@ -89,8 +89,9 @@ class ModernMainWindow(QMainWindow):
 
         self.setWindowTitle(f"{self.tr.t('app_title')}  v{self.VERSION}")
         self.setWindowIcon(build_app_icon())
-        self.resize(1240, 820)
-        self.setMinimumSize(1060, 700)
+        # Keep the window usable on smaller displays; it opens maximized in main.py.
+        self.resize(1000, 680)
+        self.setMinimumSize(820, 560)
 
         self.contacts_model = ContactsTableModel()
         self.contacts_model.selection_toggled.connect(self._on_contact_selection_toggled)
@@ -143,19 +144,33 @@ class ModernMainWindow(QMainWindow):
         self.page_logs = self._build_logs_page()
         self.page_credits = self._build_credits_page()
 
-        self.pages.addWidget(self.page_campaigns)
-        self.pages.addWidget(self.page_campaign_history)
-        self.pages.addWidget(self.page_contacts)
-        self.pages.addWidget(self.page_logs)
-        self.pages.addWidget(self.page_credits)
+        self.pages.addWidget(self._page_scroll_area(self.page_campaigns))
+        self.pages.addWidget(self._page_scroll_area(self.page_campaign_history))
+        self.pages.addWidget(self._page_scroll_area(self.page_contacts))
+        self.pages.addWidget(self._page_scroll_area(self.page_logs))
+        self.pages.addWidget(self.page_credits)  # Credits page already scrolls.
         right_layout.addWidget(self.pages, 1)
 
         root_layout.addWidget(right_col, 1)
 
+    @staticmethod
+    def _page_scroll_area(page: QWidget) -> QScrollArea:
+        """Let each page shrink to the available tab area and scroll when content overflows."""
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
+        scroll.viewport().setStyleSheet("background: transparent;")
+        page.setMinimumSize(0, 0)
+        scroll.setWidget(page)
+        return scroll
+
     def _build_sidebar(self) -> QFrame:
         sidebar = QFrame()
         sidebar.setObjectName("Sidebar")
-        sidebar.setFixedWidth(260)
+        sidebar.setFixedWidth(230)
         layout = QVBoxLayout(sidebar)
         layout.setContentsMargins(16, 18, 16, 16)
         layout.setSpacing(10)
@@ -270,7 +285,7 @@ class ModernMainWindow(QMainWindow):
     def _build_header_bar(self) -> QFrame:
         bar = QFrame()
         bar.setObjectName("HeaderBar")
-        bar.setFixedHeight(72)
+        bar.setMinimumHeight(64)
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(24, 12, 24, 12)
         layout.setSpacing(14)

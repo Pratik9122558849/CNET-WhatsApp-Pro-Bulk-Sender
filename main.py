@@ -29,7 +29,7 @@ def main():
     apply_macos_dock_icon(png_path)
 
     window = ModernMainWindow()
-    window.show()
+    window.showMaximized()
     # Re-apply after window creation so macOS keeps custom Dock icon instead of Python rocket
     apply_macos_dock_icon(png_path)
     sys.exit(app.exec_())
