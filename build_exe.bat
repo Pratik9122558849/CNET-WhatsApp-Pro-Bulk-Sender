@@ -22,6 +22,8 @@ python -m PyInstaller ^
   --onedir ^
   --windowed ^
   --icon=src/logo.ico ^
+  --version-file=windows_version_info.txt ^
+  --name=CNET-WhatsApp-Pro-Bulk-Sender-releases ^
   --add-data "src\lang\translations.json;src\lang" ^
   --add-data "src\logging.ini;src" ^
   --add-data "src\logo.png;src" ^
@@ -37,8 +39,25 @@ if errorlevel 1 (
     exit /b 1
 )
 
+set "ISCC=ISCC.exe"
+where ISCC.exe >nul 2>&1
+if errorlevel 1 set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+if not exist "%ISCC%" (
+    echo [ERROR] Inno Setup 6 was not found. Install it from https://jrsoftware.org/isinfo.php
+    echo The standalone app is ready, but the setup installer was not created.
+    exit /b 1
+)
+
+echo Creating setup installer with Inno Setup...
+"%ISCC%" windows_installer.iss
+if errorlevel 1 (
+    echo [ERROR] Installer compilation failed.
+    exit /b 1
+)
+
 echo.
 echo [SUCCESS] Standalone Windows folder built at:
 echo   dist\CNET-WhatsApp-Pro-Bulk-Sender-releases\CNET-WhatsApp-Pro-Bulk-Sender-releases.exe
-echo Copy the entire folder to any Windows PC without Python installed.
+echo Setup installer built at:
+echo   dist\installer\CNET-WhatsApp-Pro-Bulk-Sender-Setup-v1.0.exe
 pause

@@ -111,8 +111,10 @@ You can run the packaged standalone build on machines without Python installed (
 
 - **Option A — Download pre-built Windows `.exe` from GitHub Actions**:
   Open the **Actions** tab on GitHub (`Build Windows EXE`), open the latest workflow run, and download the `CNET-WhatsApp-Pro-Bulk-Sender-Windows-x64` zip archive. Extract it and run `CNET-WhatsApp-Pro-Bulk-Sender-releases.exe`.
-- **Option B — Build on Windows directly**:
-  Double-click `build_exe.bat`, or run:
+- **Option B — Build a Windows app and setup installer**:
+  Install [Inno Setup 6](https://jrsoftware.org/isinfo.php) on a Windows build machine, then double-click `build_exe.bat`. It creates the standalone app folder under `dist/` and the install wizard at `dist/installer/CNET-WhatsApp-Pro-Bulk-Sender-Setup-v1.0.exe`. The setup includes the app icon, CNET Infosystem publisher details, Start Menu shortcut, optional desktop shortcut, and an option to launch after installation. The executable's file properties identify CNET Infosystem and developer Pratik Shourabh.
+
+  To build only the standalone app without creating an installer, run:
   ```bat
   pyinstaller --noconfirm --clean --onedir --windowed --icon=src/logo.ico ^
     --add-data "src\lang\translations.json;src\lang" ^
