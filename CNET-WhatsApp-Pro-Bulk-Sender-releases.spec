@@ -1,6 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
 import sys
+from PyInstaller.utils.hooks import collect_all
 
 block_cipher = None
 
@@ -27,6 +28,12 @@ hiddenimports = [
     "chromedriver_autoinstaller",
 ]
 
+# Selenium loads some browser modules dynamically; collect them so frozen builds
+# retain modules such as selenium.webdriver.chrome.options.
+selenium_datas, selenium_binaries, selenium_hiddenimports = collect_all("selenium")
+datas += selenium_datas
+hiddenimports += selenium_hiddenimports
+
 if sys.platform == "darwin":
     icon_file = "assets/cnet_logo.icns" if os.path.exists("assets/cnet_logo.icns") else None
 else:
@@ -35,7 +42,7 @@ else:
 a = Analysis(
     ["CNET-WhatsApp-Pro-Bulk-Sender-releases.py"],
     pathex=["."],
-    binaries=[],
+    binaries=selenium_binaries,
     datas=datas,
     hiddenimports=hiddenimports,
     hookspath=[],

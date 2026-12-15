@@ -3,6 +3,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
+# Use a project-local PyInstaller cache to avoid stale or permission-locked user caches.
+export PYINSTALLER_CONFIG_DIR="${PYINSTALLER_CONFIG_DIR:-${ROOT_DIR}/build/pyinstaller_config}"
 
 APP_NAME="CNET WhatsApp Pro – Bulk Sender.app"
 APP_BUNDLE="dist/${APP_NAME}"
@@ -128,7 +130,6 @@ productbuild \
 # 3. Build macOS Drag-and-Drop Disk Image (.dmg)
 echo "==> Building macOS Disk Image (.dmg)..."
 DMG_STAGE="${WORK_DIR}/dmg_stage"
-RW_DMG="${WORK_DIR}/temp_rw.dmg"
 mkdir -p "$DMG_STAGE"
 
 cp -R "$APP_BUNDLE" "$DMG_STAGE/"
@@ -185,50 +186,16 @@ if [[ -f "assets/cnet_logo.icns" ]]; then
   cp "assets/cnet_logo.icns" "${DMG_STAGE}/.VolumeIcon.icns"
 fi
 
-# Calculate staging size + 60MB headroom
-STAGE_MB=$(du -sm "$DMG_STAGE" | awk '{print $1 + 60}')
+# Build the compressed image directly from the staged payload; this avoids a
+# temporary writable image and its fragile attach/convert cycle.
+rm -f "$DMG_PATH"
 hdiutil create \
   -srcfolder "$DMG_STAGE" \
   -volname "CNET WhatsApp Pro – Bulk Sender" \
   -fs HFS+ \
-  -fsargs "-c c=64,a=16,e=16" \
-  -format UDRW \
-  -size "${STAGE_MB}m" \
-  "$RW_DMG" >/dev/null
-
-# Attempt to apply custom volume icon & Finder layout (best-effort)
-MOUNT_DIR="/Volumes/CNET WhatsApp Pro – Bulk Sender"
-if hdiutil attach -readwrite -noverify -noautoopen "$RW_DMG" >/dev/null 2>&1; then
-  if command -v SetFile >/dev/null 2>&1 && [[ -f "${MOUNT_DIR}/.VolumeIcon.icns" ]]; then
-    SetFile -a C "$MOUNT_DIR" || true
-  fi
-  osascript >/dev/null 2>&1 <<'APPLESCRIPT' || true
-tell application "Finder"
-  tell disk "CNET WhatsApp Pro – Bulk Sender"
-    open
-    set current view of container window to icon view
-    set toolbar visible of container window to false
-    set statusbar visible of container window to false
-    set bounds of container window to {200, 150, 800, 520}
-    set viewOptions to the icon view options of container window
-    set arrangement of viewOptions to not arranged
-    set icon size of viewOptions to 96
-    set position of item "CNET WhatsApp Pro – Bulk Sender.app" of container window to {160, 170}
-    set position of item "Applications" of container window to {440, 170}
-    set position of item "Install to Applications.command" of container window to {300, 300}
-    close
-    open
-    update without registering applications
-    delay 1
-  end tell
-end tell
-APPLESCRIPT
-  sync
-  hdiutil detach "$MOUNT_DIR" -quiet || hdiutil detach "$MOUNT_DIR" -force -quiet || true
-fi
-
-rm -f "$DMG_PATH"
-hdiutil convert "$RW_DMG" -format UDZO -imagekey zlib-level=9 -o "$DMG_PATH" >/dev/null
+  -format UDZO \
+  -imagekey zlib-level=9 \
+  "$DMG_PATH" >/dev/null
 
 echo ""
 echo "[SUCCESS] macOS Installers created:"
