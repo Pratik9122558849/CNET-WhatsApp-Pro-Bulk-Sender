@@ -6,6 +6,7 @@ import platform
 import re
 import time
 import random
+import sys
 from datetime import datetime
 import pyperclip
 import subprocess
@@ -25,11 +26,31 @@ from appLog import log
 from src.app_paths import get_temp_path
 
 
+def _bundled_chrome_paths():
+    """Return the portable Chrome and matching driver shipped with the Windows build."""
+    if platform.system() != "Windows":
+        return None, None
+    if getattr(sys, "frozen", False):
+        app_dir = os.path.dirname(os.path.abspath(sys.executable))
+    else:
+        app_dir = os.path.dirname(os.path.abspath(__file__))
+    runtime_dir = os.path.join(app_dir, "runtime")
+    chrome = os.path.join(runtime_dir, "chrome-win64", "chrome.exe")
+    driver = os.path.join(runtime_dir, "chromedriver-win64", "chromedriver.exe")
+    if os.path.isfile(chrome) and os.path.isfile(driver):
+        return chrome, driver
+    return None, None
+
+
+_BUNDLED_CHROME, _BUNDLED_CHROMEDRIVER = _bundled_chrome_paths()
+
+
 try:
-    log.info("browserCTRL start to dl")
-    _cd_dir = get_temp_path("chromedriver")
-    os.makedirs(_cd_dir, exist_ok=True)
-    chromedriver_autoinstaller.install(path=_cd_dir)
+    if not _BUNDLED_CHROMEDRIVER:
+        log.info("No bundled ChromeDriver found; preparing Selenium ChromeDriver")
+        _cd_dir = get_temp_path("chromedriver")
+        os.makedirs(_cd_dir, exist_ok=True)
+        chromedriver_autoinstaller.install(path=_cd_dir)
 except:
     log.exception("")
 CHROME = 1
@@ -50,6 +71,7 @@ class Web(QThread):
     status_changed = pyqtSignal(str)
     message_logged = pyqtSignal(dict)
     contact_info = pyqtSignal(str, str, str)
+    error_occurred = pyqtSignal(str)
 
     def __init__(self, parent=None, counter_start=0, step='A', numList=None, sleepMin=3, sleepMax=6, text='', path='',
                  Remember=False, browser=1):
@@ -76,6 +98,8 @@ class Web(QThread):
         self.__browser_user_dir = None
         self.__driver = None
         self.service = Service()
+        if _BUNDLED_CHROMEDRIVER:
+            self.service = Service(executable_path=_BUNDLED_CHROMEDRIVER)
         if self.__platform == 'windows':
             self.service.creation_flags = CREATE_NO_WINDOW
         if browser == 1:
@@ -124,6 +148,8 @@ class Web(QThread):
     def driverBk(self):
         option = webdriver.ChromeOptions()
         option.add_argument("--disable-notifications")
+        if _BUNDLED_CHROME:
+            option.binary_location = _BUNDLED_CHROME
         if self.remember:
             profile_dir = os.path.abspath(get_temp_path("chrome_profile"))
             os.makedirs(profile_dir, exist_ok=True)
@@ -142,12 +168,12 @@ class Web(QThread):
             except:
                 log.exception("error remeber")
                 self.__driver = webdriver.Chrome(service=self.service)
-        except:
-            log.exception("Chrome ->:")
-            try:
-                self.__driver = webdriver.Firefox()
-            except:
-                pass
+        except Exception as exc:
+            log.exception("Chrome startup failed")
+            raise RuntimeError(
+                "Could not launch Chrome. "
+                + ("The bundled Chrome/ChromeDriver files may be missing or blocked." if _BUNDLED_CHROME else "Install Google Chrome or rebuild with the bundled browser.")
+            ) from exc
         try:
             self.__driver.set_window_position(0, 0)
             self.__driver.set_window_size(1080, 840)
@@ -956,8 +982,9 @@ class Web(QThread):
                 self.status_changed.emit('completed')
                 self.EndWork.emit("-- analysis completed --")
                 self.stop()
-        except Exception:
+        except Exception as exc:
             log.exception("Analyz ->:")
+            self.error_occurred.emit(f"Could not start or complete the browser task.\n\n{exc}")
             if self.isRunning:
                 self.status_changed.emit('stopped')
                 self.EndWork.emit("-- analysis stopped due to error --")
@@ -1039,8 +1066,9 @@ class Web(QThread):
                 self.status_changed.emit('completed')
                 self.EndWork.emit("-- Send Message completed --")
                 self.stop()
-        except Exception:
+        except Exception as exc:
             log.exception("SendTEXT ->:")
+            self.error_occurred.emit(f"Could not start or complete the browser task.\n\n{exc}")
             if self.isRunning:
                 self.status_changed.emit('stopped')
                 self.EndWork.emit("-- Send Message stopped due to error --")
@@ -1127,8 +1155,9 @@ class Web(QThread):
                 self.status_changed.emit('completed')
                 self.EndWork.emit("-- Send Image completed --")
                 self.stop()
-        except Exception:
+        except Exception as exc:
             log.exception("SendIMG ->:")
+            self.error_occurred.emit(f"Could not start or complete the browser task.\n\n{exc}")
             if self.isRunning:
                 self.status_changed.emit('stopped')
                 self.EndWork.emit("-- Send Image stopped due to error --")
@@ -1151,14 +1180,21 @@ class Web(QThread):
             log.exception("Add Account ->:")
 
     def run(self):
-        if self.step == 'A':
-            self.ANALYZ()
-        elif self.step == 'M':
-            self.SendTEXT()
-        elif self.step == 'I':
-            self.SendIMG()
-        elif self.step == 'Add':
-            self.addAcc()
+        try:
+            if self.step == 'A':
+                self.ANALYZ()
+            elif self.step == 'M':
+                self.SendTEXT()
+            elif self.step == 'I':
+                self.SendIMG()
+            elif self.step == 'Add':
+                self.addAcc()
+        except Exception as exc:
+            log.exception("Unhandled browser worker error:")
+            self.error_occurred.emit(f"Unexpected browser error.\n\n{exc}")
+            self.status_changed.emit('stopped')
+            self.EndWork.emit("-- Browser task stopped due to an unexpected error --")
+            self.stop()
 
     def stop(self):
         self.isRunning = False

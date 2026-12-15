@@ -15,6 +15,13 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m pip install pyinstaller pillow
 
+echo Downloading portable Chrome and matching ChromeDriver...
+powershell -NoProfile -ExecutionPolicy Bypass -File download_windows_browser.ps1
+if errorlevel 1 (
+    echo [ERROR] Chrome for Testing download or extraction failed.
+    exit /b 1
+)
+
 echo Running PyInstaller (--onedir --windowed --icon=src/logo.ico)...
 python -m PyInstaller ^
   --noconfirm ^
@@ -36,6 +43,13 @@ python -m PyInstaller ^
 
 if errorlevel 1 (
     echo [ERROR] Build failed.
+    exit /b 1
+)
+
+if not exist "dist\CNET-WhatsApp-Pro-Bulk-Sender-releases\runtime" mkdir "dist\CNET-WhatsApp-Pro-Bulk-Sender-releases\runtime"
+xcopy "runtime\*" "dist\CNET-WhatsApp-Pro-Bulk-Sender-releases\runtime\" /E /I /Y >nul
+if errorlevel 1 (
+    echo [ERROR] Could not copy the bundled browser into the app output.
     exit /b 1
 )
 

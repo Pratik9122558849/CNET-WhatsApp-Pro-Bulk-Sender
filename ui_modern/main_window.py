@@ -35,6 +35,7 @@ from PyQt5.QtWidgets import (
 
 from appLog import log
 from browserCtrl import Web
+from src.app_paths import get_logs_dir
 from ui_modern.data_utils import CampaignHistoryStore, ContactsStore
 from ui_modern.dialogs import (
     AccountsDialog,
@@ -1860,16 +1861,22 @@ class ModernMainWindow(QMainWindow):
 
         self._append_log(f"Starting campaign ({step}) for {len(targets)} selected contacts...")
 
-        self.worker = Web(
-            counter_start=0,
-            step=step,
-            numList=targets,
-            sleepMin=s_min,
-            sleepMax=s_max,
-            text=text,
-            path=img_path,
-            Remember=remember,
-        )
+        try:
+            self.worker = Web(
+                counter_start=0,
+                step=step,
+                numList=targets,
+                sleepMin=s_min,
+                sleepMax=s_max,
+                text=text,
+                path=img_path,
+                Remember=remember,
+            )
+        except Exception as exc:
+            log.exception("Could not initialize browser worker")
+            self._on_campaign_finished("-- Browser could not be initialized --")
+            self._show_browser_error(str(exc))
+            return
         self.worker.lcdNumber_reviewed.connect(self._on_reviewed_updated)
         self.worker.lcdNumber_wa.connect(self._on_success_updated)
         self.worker.lcdNumber_nwa.connect(self._on_failed_updated)
@@ -1881,7 +1888,21 @@ class ModernMainWindow(QMainWindow):
         self.worker.status_changed.connect(self._on_status_changed)
         self.worker.paused_changed.connect(self._on_paused_changed)
         self.worker.EndWork.connect(self._on_campaign_finished)
+        self.worker.error_occurred.connect(self._show_browser_error)
         self.worker.start()
+
+    def _show_browser_error(self, details: str):
+        log.error("Browser startup/task error: %s", details)
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Critical)
+        box.setWindowTitle("Browser Error")
+        box.setText("The browser could not start or the task encountered an error.")
+        box.setInformativeText(
+            "Check that Google Chrome is installed and up to date. "
+            f"The full error is saved in:\n{os.path.join(get_logs_dir(), 'app.log')}"
+        )
+        box.setDetailedText(details)
+        box.exec_()
 
     def _on_pause_resume(self):
         if self.worker and self._is_running:

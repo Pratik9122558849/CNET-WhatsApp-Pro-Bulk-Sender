@@ -27,6 +27,7 @@ temp/
 # PyInstaller build artifacts
 build/
 dist/
+runtime/
 
 # Local agent tooling
 skills/
